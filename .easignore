@@ -1,0 +1,50 @@
+# EAS Build ignore file
+# Exclude development files and large dependencies from the build archive
+
+# Node modules are managed by EAS Build
+node_modules/
+
+# Development files
+.git/
+.vscode/
+.idea/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Android build outputs (will be rebuilt on EAS)
+android/app/build/
+android/build/
+android/.gradle/
+
+# Large files that aren't needed for the build
+*.md
+docs/
+screenshots/
+examples/
+
+# Local environment files (use EAS environment variables instead)
+.env.local
+.env.development.local
+.env.production.local
+
+# Cache directories
+.expo/
+dist/
+build/
+tmp/
+temp/
+
+# Test files
+__tests__/
+*.test.js
+*.test.ts
+*.spec.js
+*.spec.ts
+
+# Documentation and non-essential files
+README.md
+CHANGELOG.md
+LICENSE
+*.md

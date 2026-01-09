@@ -1,0 +1,63 @@
+{
+  "cli": {
+    "version": ">= 16.17.4",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "NODE_ENV": "development"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "NODE_ENV": "preview",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://cipzicduwvafplhlpprr.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpcHppY2R1d3ZhZnBsaGxwcHJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM2ODA5ODMsImV4cCI6MjA2OTI1Njk4M30.1bwFkOcb-L1GkQdAyh-dEG_o-qg2WPSvEPOdk3XLeuY",
+        "EXPO_PUBLIC_GEMINI_API_KEY": "AIzaSyC2Xb6FQcz4Mt1RcCphdcMrCtJKA9lCob4",
+        "EXPO_PUBLIC_GOOGLE_SPEECH_API_KEY": "AIzaSyBVMvFgIJeW_rIgbCjsMWhEvbeyAktifbQ"
+      },
+      "resourceClass": "medium",
+      "cache": {
+        "disabled": true
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      },
+      "ios": {
+        "buildConfiguration": "Release"
+      },
+      "env": {
+        "NODE_ENV": "production",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://cipzicduwvafplhlpprr.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpcHppY2R1d3ZhZnBsaGxwcHJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM2ODA5ODMsImV4cCI6MjA2OTI1Njk4M30.1bwFkOcb-L1GkQdAyh-dEG_o-qg2WPSvEPOdk3XLeuY",
+        "EXPO_PUBLIC_GEMINI_API_KEY": "AIzaSyC2Xb6FQcz4Mt1RcCphdcMrCtJKA9lCob4",
+        "EXPO_PUBLIC_GOOGLE_SPEECH_API_KEY": "AIzaSyBVMvFgIJeW_rIgbCjsMWhEvbeyAktifbQ"
+      },
+      "channel": "production"
+    },
+    "production-aab": {
+      "extends": "production",
+      "android": {
+        "buildType": "app-bundle",
+        "gradleCommand": ":app:bundleRelease"
+      }
+    },
+    "simulator": {
+      "developmentClient": false,
+      "distribution": "internal"
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

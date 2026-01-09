@@ -1,0 +1,102 @@
+{
+  "expo": {
+    "name": "FinLead",
+    "slug": "finlead",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/app-icon-1.png",
+    "userInterfaceStyle": "light",
+    "scheme": "com.alan77744.finleadapp",
+    "splash": {
+      "image": "./assets/app-icon-1.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "assets/**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alan77744.finleadapp",
+      "buildNumber": "1",
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-icon-1.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": false,
+      "package": "com.alan77744.finleadapp",
+      "versionCode": 1,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "cipzicduwvafplhlpprr.supabase.co"
+            },
+            {
+              "scheme": "com.alan77744.finleadapp"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "cipzicduwvafplhlpprr.supabase.co"
+            },
+            {
+              "scheme": "com.alan77744.finleadapp"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "runtimeVersion": "1.0.0"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-web-browser",
+      "expo-font",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "This app uses the microphone for voice recording features."
+        }
+      ]
+    ],
+    "owner": "alan77744",
+    "extra": {
+      "eas": {
+        "projectId": "d94c9f85-1b77-44f8-87e8-e6442460dff0"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d94c9f85-1b77-44f8-87e8-e6442460dff0"
+    }
+  }
+}

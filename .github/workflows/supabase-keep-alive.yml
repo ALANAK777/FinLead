@@ -1,0 +1,47 @@
+name: Supabase Keep Alive - Finmate
+
+# Keep Supabase database active to prevent pausing
+# Runs every 6 hours to ensure database stays active
+# PAUSED: Cron schedule disabled
+
+on:
+  # schedule:
+  #   # Run every 6 hours (at 00:00, 06:00, 12:00, 18:00 UTC)
+  #   - cron: '0 */6 * * *'
+  
+  # Allow manual trigger
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: |
+          # Only install minimal dependencies needed
+          npm install --legacy-peer-deps
+      
+      - name: Ping Supabase Database
+        env:
+          # Hardcoded Finmate Supabase credentials
+          EXPO_PUBLIC_SUPABASE_URL: 'https://cipzicduwvafplhlpprr.supabase.co'
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpcHppY2R1d3ZhZnBsaGxwcHJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM2ODA5ODMsImV4cCI6MjA2OTI1Njk4M30.1bwFkOcb-L1GkQdAyh-dEG_o-qg2WPSvEPOdk3XLeuY'
+        run: |
+          echo "🏓 Pinging Finmate Supabase database to keep it active..."
+          node database/simple-ping.js
+      
+      - name: Report Status
+        if: always()
+        run: |
+          echo "🎉 Workflow completed"
+          echo "📅 Last run: $(date)"
