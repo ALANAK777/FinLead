@@ -34,6 +34,14 @@ yarn-error.*
 .env
 .env*.local
 
+# EAS Build
+eas.json
+
+# API related files
+src/api/
+src/config/supabase.js
+src/config/environment.js
+
 # typescript
 *.tsbuildinfo
 
